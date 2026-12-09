@@ -941,6 +941,85 @@
   position: relative;
   margin-left: 12%;
 }
+.experience-section {
+  isolation: isolate;
+}
+.experience-section > .section-heading,
+.experience-section > .timeline {
+  position: relative;
+  z-index: 1;
+}
+.experience-petals {
+  position: absolute;
+  z-index: 0;
+  inset: 100px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.experience-petals i {
+  position: absolute;
+  display: block;
+  width: 9px;
+  height: 14px;
+  border-radius: 90% 0 90% 0;
+  background-color: var(--accent);
+  box-shadow: 0 0 9px var(--accent);
+  opacity: 0.18;
+  animation: experiencePetalDrift 12s ease-in-out infinite;
+}
+.experience-petals i:nth-child(1) {
+  top: 5%;
+  left: 6%;
+  animation-delay: -2s;
+}
+.experience-petals i:nth-child(2) {
+  top: 16%;
+  left: 88%;
+  animation-delay: -8s;
+}
+.experience-petals i:nth-child(3) {
+  top: 28%;
+  left: 3%;
+  animation-delay: -5s;
+}
+.experience-petals i:nth-child(4) {
+  top: 39%;
+  left: 95%;
+  animation-delay: -10s;
+}
+.experience-petals i:nth-child(5) {
+  top: 53%;
+  left: 7%;
+  animation-delay: -4s;
+}
+.experience-petals i:nth-child(6) {
+  top: 66%;
+  left: 91%;
+  animation-delay: -7s;
+}
+.experience-petals i:nth-child(7) {
+  top: 78%;
+  left: 4%;
+  animation-delay: -11s;
+}
+.experience-petals i:nth-child(8) {
+  top: 89%;
+  left: 86%;
+  animation-delay: -6s;
+}
+@keyframes experiencePetalDrift {
+  0% {
+    transform: translate3d(0, -18px, 0) rotate(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.32;
+  }
+  100% {
+    transform: translate3d(24px, 75px, 0) rotate(150deg);
+    opacity: 0;
+  }
+}
 .timeline::before {
   content: "";
   position: absolute;
@@ -1700,6 +1779,9 @@ footer {
     transition-duration: 0.01ms !important;
   }
   .sakura {
+    display: none;
+  }
+  .experience-petals {
     display: none;
   }
   .hero-scene img,
