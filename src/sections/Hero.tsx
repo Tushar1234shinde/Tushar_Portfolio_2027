@@ -1,4 +1,5 @@
 import Icon from "../components/Icon";
+import ResumeLinks from "../components/ResumeLinks";
 
 function Hero() {
   return (
@@ -34,9 +35,7 @@ function Hero() {
             <a href="#contact" className="button button-outline">
               Contact Me
             </a>
-            <a href="/resume.pdf" className="button button-outline" download>
-              Download Resume
-            </a>
+            <ResumeLinks className="hero-resume-links" />
           </div>
         </div>
         <div className="hero-side-note intro intro-5">

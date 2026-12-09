@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import Icon from "../components/Icon";
+import ResumeLinks from "../components/ResumeLinks";
 
 const FORM_ENDPOINT = "";
 
@@ -89,9 +90,7 @@ function Contact() {
               </span>
             </a>
           </div>
-          <a className="button button-outline contact-resume" href="/resume.pdf" download>
-            Download Resume
-          </a>
+          <ResumeLinks className="contact-resume-links" />
         </div>
         <form onSubmit={handleSubmit} className="contact-form reveal" aria-busy={isSending}>
           <div className="form-row">

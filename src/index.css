@@ -421,8 +421,25 @@
 }
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   margin-top: 38px;
+}
+.resume-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-resume-links {
+  flex: 0 0 100%;
+}
+.contact-resume-links {
+  margin-top: 32px;
+}
+.resume-link {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 11px;
 }
 .button {
   display: inline-flex;
@@ -1155,9 +1172,6 @@
   display: flex;
   flex-direction: column;
   gap: 22px;
-  margin-top: 32px;
-}
-.contact-resume {
   margin-top: 32px;
 }
 .contact-links a {
@@ -2051,7 +2065,7 @@ body,
 .contact-form input,
 .contact-form textarea,
 .form-feedback,
-.contact-resume,
+.resume-link,
 footer {
   transition:
     background-color 300ms ease,
