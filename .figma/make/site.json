@@ -1,7 +1,7 @@
 {
   "description": "A portfolio showcasing Tushar Shinde’s full-stack projects, technical skills, experience, and certifications, with contact options for employers and collaborators.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

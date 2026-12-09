@@ -1,16 +1,55 @@
 <!doctype html>
-<html lang="<!-- figma:lang -->">
+<html lang="en">
   <head>
     <!-- figma:head-start -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><!-- figma:title --></title>
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#08090D" />
+    <meta
+      name="description"
+      content="Tushar Shinde is a Java and full-stack developer building scalable REST APIs and responsive applications."
+    />
+    <meta property="og:title" content="Tushar Shinde | Java &amp; Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Java and full-stack developer building scalable REST APIs and responsive applications."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/sakura-night.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tushar Shinde | Java &amp; Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Java and full-stack developer building scalable REST APIs and responsive applications."
+    />
+    <meta name="twitter:image" content="/assets/sakura-night.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+    />
+    <title>Tushar Shinde | Java &amp; Full Stack Developer</title>
+    <script>
+      (() => {
+        let theme = "dark";
+        try {
+          theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
+        } catch {
+          // Keep the dark default when storage is unavailable.
+        }
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="color-scheme"]').content = theme;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === "light" ? "#F5F7FA" : "#08090D";
+      })();
+    </script>
     <!-- figma:head-end -->
   </head>
   <body>
     <!-- figma:body-start -->
     <div id="root"></div>
-    <script src="/assets/sakura.min.js"></script>
     <script type="module" src="/src/main.tsx"></script>
     <!-- figma:body-end -->
   </body>
