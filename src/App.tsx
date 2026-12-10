@@ -19,7 +19,11 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem("theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (error) {
+      console.warn("Unable to save the theme preference in local storage.", error);
+    }
     document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", theme);
     document
       .querySelector('meta[name="theme-color"]')
@@ -66,6 +70,11 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (typeof window.IntersectionObserver !== "function") {
+      document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
+      return;
+    }
+
     const revealObserver = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {

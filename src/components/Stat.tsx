@@ -11,7 +11,7 @@ function Stat({ value, label }: { value: string; label: string }) {
   useEffect(() => {
     const stat = statRef.current;
     if (!stat || count === target) return;
-    if (!("IntersectionObserver" in window)) {
+    if (typeof window.IntersectionObserver !== "function") {
       setCount(target);
       return;
     }
