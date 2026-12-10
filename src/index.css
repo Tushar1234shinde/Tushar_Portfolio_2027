@@ -122,6 +122,22 @@
   margin: 0 auto;
   padding: 130px 0;
 }
+.about {
+  isolation: isolate;
+}
+.about::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 45px -8vw;
+  border: 1px solid rgba(242, 167, 184, 0.1);
+  border-radius: 30px;
+  background:
+    linear-gradient(90deg, rgba(8, 9, 13, 0.93), rgba(8, 9, 13, 0.78) 58%, rgba(8, 9, 13, 0.62)),
+    url("/assets/bg-glass-flower.jpg") 68% center / cover no-repeat;
+  opacity: 0.88;
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+}
 .reveal {
   opacity: 0;
   transform: translateY(25px);
@@ -288,11 +304,11 @@
   overflow: hidden;
   background: var(--bg);
 }
-.hero-scene img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 62% center;
+.hero-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/assets/sakura-night.webp") 62% center / cover no-repeat;
   opacity: 0.76;
   transform: scale(1.035);
   animation: sceneBreath 14s ease-in-out infinite alternate;
@@ -1195,7 +1211,7 @@
   border-radius: 30px;
   background:
     linear-gradient(90deg, rgba(8, 9, 13, 0.96), rgba(8, 9, 13, 0.67)),
-    url("/assets/sakura-night.png") center 70% / cover no-repeat;
+    url("/assets/bg-purple-flowers.jpg") center 70% / cover no-repeat;
   opacity: 0.88;
   mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 90%, transparent);
 }
@@ -1573,8 +1589,8 @@ footer {
   .hero-frame span:last-child {
     display: none;
   }
-  .hero-scene img {
-    object-position: 66% center;
+  .hero-scene::before {
+    background-position: 66% center;
     opacity: 0.6;
   }
   .hero-scene-shade {
@@ -1784,7 +1800,7 @@ footer {
   .experience-petals {
     display: none;
   }
-  .hero-scene img,
+  .hero-scene::before,
   .tech-ribbon > div {
     animation: none;
   }
@@ -1885,17 +1901,30 @@ footer {
 :root[data-theme="light"] .hero-scene {
   background: var(--bg);
 }
-:root[data-theme="light"] .hero-scene img {
-  opacity: 0.42;
+:root[data-theme="light"] .about::before {
+  border-color: var(--border);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(245, 247, 250, 0.94),
+      rgba(245, 247, 250, 0.86) 58%,
+      rgba(245, 247, 250, 0.76)
+    ),
+    url("/assets/bg-glass-flower.jpg") 68% center / cover no-repeat;
+  opacity: 0.8;
+}
+:root[data-theme="light"] .hero-scene::before {
+  background-image: url("/assets/bg-pagoda-sunset.jpg");
+  opacity: 0.56;
 }
 :root[data-theme="light"] .hero-scene-shade {
   background:
     linear-gradient(
       90deg,
       rgba(245, 247, 250, 0.98) 0%,
-      rgba(245, 247, 250, 0.9) 34%,
-      rgba(245, 247, 250, 0.48) 65%,
-      rgba(245, 247, 250, 0.08) 100%
+      rgba(245, 247, 250, 0.9) 38%,
+      rgba(245, 247, 250, 0.56) 72%,
+      rgba(245, 247, 250, 0.18) 100%
     ),
     linear-gradient(0deg, rgba(245, 247, 250, 0.8), transparent 48%, rgba(245, 247, 250, 0.2));
 }
@@ -2040,7 +2069,7 @@ footer {
   border-color: var(--border);
   background:
     linear-gradient(90deg, rgba(245, 247, 250, 0.96), rgba(245, 247, 250, 0.67)),
-    url("/assets/sakura-night.png") center 70% / cover no-repeat;
+    url("/assets/bg-purple-flowers.jpg") center 70% / cover no-repeat;
 }
 :root[data-theme="light"] .email-link {
   border-bottom-color: var(--border);

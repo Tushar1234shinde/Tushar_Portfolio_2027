@@ -6,7 +6,6 @@ function Hero() {
     <>
       <section id="home" className="hero">
         <div className="hero-scene" aria-hidden="true">
-          <img src="/assets/sakura-night.png" alt="" fetchPriority="high" />
           <div className="hero-scene-shade" />
         </div>
         <div className="hero-frame" aria-hidden="true">
