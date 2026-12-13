@@ -1,5 +1,6 @@
 {
-  "description": "A portfolio showcasing Tushar Shinde’s full-stack projects, technical skills, experience, and certifications, with contact options for employers and collaborators.",
+  "title": "Tushar Shinde | Java & Full Stack Developer",
+  "description": "Tushar Shinde is a Java and full-stack developer building scalable REST APIs and responsive applications.",
   "robots": {
     "index": true
   },

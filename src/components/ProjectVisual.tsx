@@ -9,7 +9,7 @@ function ProjectVisual({ project }: { project: Project }) {
       {imageAvailable ? (
         <img
           src={project.image}
-          alt={`${project.title} screenshot`}
+          alt={`${project.title} project preview`}
           loading="lazy"
           decoding="async"
           onError={() => setImageAvailable(false)}
@@ -18,7 +18,7 @@ function ProjectVisual({ project }: { project: Project }) {
         <div
           className="project-placeholder"
           role="img"
-          aria-label={`${project.title} screenshot placeholder`}
+          aria-label={`${project.title} project preview`}
         >
           <span>{project.title}</span>
         </div>

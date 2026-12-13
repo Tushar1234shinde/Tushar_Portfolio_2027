@@ -16,7 +16,7 @@ export const projects: Project[] = [
     number: "01",
     title: "PropLattice",
     subtitle: "Real Estate Management System",
-    image: "/projects/proplattice.webp",
+    image: "/projects/proplattice.jpg",
     tags: ["React", "Vite", "Node.js", "Express", "Prisma", "JWT", "Cloudinary", "Meta Cloud API"],
     description: [
       "Role-based real estate operations and workforce platform for 4 roles (Admin, Executive, Inside Sales, Outside Sales), secured with JWT.",
@@ -31,7 +31,7 @@ export const projects: Project[] = [
     number: "02",
     title: "ServiceHub",
     subtitle: "Home Services Marketplace",
-    image: "/projects/servicehub.webp",
+    image: "/projects/servicehub.jpg",
     tags: ["Java 17", "Spring Boot", "React", "PostgreSQL", "JWT"],
     description: [
       "Multi-vendor marketplace connecting clients with home-service providers, with stateless JWT security and Role-Based Access Control (RBAC).",
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     number: "03",
     title: "DSA Visualizer",
     subtitle: "",
-    image: "/projects/dsa-visualizer.webp",
+    image: "/projects/dsa-visualizer.jpg",
     tags: ["React", "Vite", "Tailwind CSS", "JavaScript"],
     description: [
       "Interactive platform visualizing step-by-step execution of 20+ algorithms and data structures, with smooth 60 FPS animations using Vite and React hooks.",

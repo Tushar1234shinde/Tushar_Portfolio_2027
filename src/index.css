@@ -842,7 +842,7 @@
 .project-preview-frame {
   position: relative;
   width: min(100%, 780px);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 2 / 1;
   margin: 0 auto;
   border: 1px solid var(--border);
   border-radius: 14px;
