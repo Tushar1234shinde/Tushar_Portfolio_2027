@@ -27,16 +27,37 @@ function recordSubmission() {
   }
 }
 
-function createGmailDraftUrl(name: string, email: string, subject: string, message: string) {
+function isMobileDevice() {
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+}
+
+function createEmailDraft(name: string, email: string, subject: string, message: string) {
   const encodedSubject = encodeURIComponent(`[Portfolio] ${subject} — ${name}`);
   const encodedBody = encodeURIComponent(
     `${message}\n\nFrom: ${name}\nEmail: ${email}`,
   );
   const recipient = encodeURIComponent("tusharshinderajput2004@gmail.com");
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${encodedSubject}&body=${encodedBody}`;
+  if (isMobileDevice()) {
+    return {
+      url: `mailto:${recipient}?subject=${encodedSubject}&body=${encodedBody}`,
+      linkLabel: "Open email draft",
+      message: "Your email app should open. Review the draft and press Send to deliver your message.",
+      isMobile: true,
+    };
+  }
+  return {
+    url: `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${encodedSubject}&body=${encodedBody}`,
+    linkLabel: "Open Gmail draft",
+    message: "Your Gmail draft is ready. Review it and press Send to deliver your message.",
+    isMobile: false,
+  };
 }
 
-function openGmailDraft(url: string) {
+function openEmailDraft(url: string, isMobile: boolean) {
+  if (isMobile) {
+    window.location.href = url;
+    return;
+  }
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
@@ -46,6 +67,7 @@ function Contact() {
     status: "success" | "error";
     message: string;
     draftUrl?: string;
+    draftLinkLabel?: string;
   } | null>(null);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -89,12 +111,13 @@ function Contact() {
 
     if (!FORM_ENDPOINT) {
       recordSubmission();
-      const draftUrl = createGmailDraftUrl(name, email, subject, message);
-      openGmailDraft(draftUrl);
+      const draft = createEmailDraft(name, email, subject, message);
+      openEmailDraft(draft.url, draft.isMobile);
       setSubmission({
         status: "success",
-        message: "Your Gmail draft is ready. Review it and press Send to deliver your message.",
-        draftUrl,
+        message: draft.message,
+        draftUrl: draft.url,
+        draftLinkLabel: draft.linkLabel,
       });
       event.currentTarget.reset();
       return;
@@ -112,12 +135,13 @@ function Contact() {
       });
       if (!response.ok) {
         if (response.status >= 500) {
-          const draftUrl = createGmailDraftUrl(name, email, subject, message);
-          openGmailDraft(draftUrl);
+          const draft = createEmailDraft(name, email, subject, message);
+          openEmailDraft(draft.url, draft.isMobile);
           setSubmission({
             status: "error",
-            message: "The online service is unavailable. Continue with the Gmail draft instead.",
-            draftUrl,
+            message: "The online service is unavailable. Continue with the email draft instead.",
+            draftUrl: draft.url,
+            draftLinkLabel: draft.linkLabel,
           });
           recordSubmission();
           event.currentTarget.reset();
@@ -133,12 +157,13 @@ function Contact() {
       setSubmission({ status: "success", message: "Your message has been sent." });
       event.currentTarget.reset();
     } catch {
-      const draftUrl = createGmailDraftUrl(name, email, subject, message);
-      openGmailDraft(draftUrl);
+      const draft = createEmailDraft(name, email, subject, message);
+      openEmailDraft(draft.url, draft.isMobile);
       setSubmission({
         status: "error",
-        message: "The online service is unavailable. Continue with the Gmail draft instead.",
-        draftUrl,
+        message: "The online service is unavailable. Continue with the email draft instead.",
+        draftUrl: draft.url,
+        draftLinkLabel: draft.linkLabel,
       });
       recordSubmission();
       event.currentTarget.reset();
@@ -238,7 +263,7 @@ function Contact() {
                 <>
                   {" "}
                   <a href={submission.draftUrl} target="_blank" rel="noreferrer">
-                    Open Gmail draft
+                    {submission.draftLinkLabel}
                   </a>
                   .
                 </>
