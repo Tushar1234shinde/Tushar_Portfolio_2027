@@ -1330,6 +1330,31 @@
 .contact-form textarea {
   min-height: 130px;
 }
+.contact-form select {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  background: rgba(8, 9, 13, 0.62);
+  color: var(--white);
+  padding: 13px 14px;
+  font-size: 12px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.contact-form select:focus {
+  border-color: rgba(242, 167, 184, 0.6);
+  box-shadow: 0 0 0 3px rgba(242, 167, 184, 0.06);
+  outline: none;
+}
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .contact-form input:focus,
 .contact-form textarea:focus {
   border-color: rgba(242, 167, 184, 0.6);
@@ -2083,13 +2108,15 @@ footer {
   color: var(--text);
 }
 :root[data-theme="light"] .contact-form input,
-:root[data-theme="light"] .contact-form textarea {
+:root[data-theme="light"] .contact-form textarea,
+:root[data-theme="light"] .contact-form select {
   border-color: var(--border);
   background: rgba(255, 255, 255, 0.76);
   color: var(--text);
 }
 :root[data-theme="light"] .contact-form input:focus,
-:root[data-theme="light"] .contact-form textarea:focus {
+:root[data-theme="light"] .contact-form textarea:focus,
+:root[data-theme="light"] .contact-form select:focus {
   border-color: var(--accent-text);
   box-shadow: 0 0 0 3px rgba(184, 73, 104, 0.2);
 }
