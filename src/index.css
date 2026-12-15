@@ -1380,6 +1380,10 @@
   font-size: 12px;
   line-height: 1.5;
 }
+.form-feedback a {
+  color: var(--accent-text);
+  text-underline-offset: 3px;
+}
 .form-feedback[data-status="error"] {
   border-left-color: var(--accent-text);
 }

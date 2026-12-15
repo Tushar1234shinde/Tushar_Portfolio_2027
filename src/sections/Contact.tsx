@@ -27,12 +27,17 @@ function recordSubmission() {
   }
 }
 
-function openEmailDraft(name: string, email: string, subject: string, message: string) {
+function createGmailDraftUrl(name: string, email: string, subject: string, message: string) {
   const encodedSubject = encodeURIComponent(`[Portfolio] ${subject} — ${name}`);
   const encodedBody = encodeURIComponent(
     `${message}\n\nFrom: ${name}\nEmail: ${email}`,
   );
-  window.location.href = `mailto:tusharshinderajput2004@gmail.com?subject=${encodedSubject}&body=${encodedBody}`;
+  const recipient = encodeURIComponent("tusharshinderajput2004@gmail.com");
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${encodedSubject}&body=${encodedBody}`;
+}
+
+function openGmailDraft(url: string) {
+  window.open(url, "_blank", "noopener,noreferrer");
 }
 
 function Contact() {
@@ -40,6 +45,7 @@ function Contact() {
   const [submission, setSubmission] = useState<{
     status: "success" | "error";
     message: string;
+    draftUrl?: string;
   } | null>(null);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -83,11 +89,13 @@ function Contact() {
 
     if (!FORM_ENDPOINT) {
       recordSubmission();
+      const draftUrl = createGmailDraftUrl(name, email, subject, message);
+      openGmailDraft(draftUrl);
       setSubmission({
         status: "success",
-        message: "Your email app should open to complete the message.",
+        message: "Your Gmail draft is ready. Review it and press Send to deliver your message.",
+        draftUrl,
       });
-      openEmailDraft(name, email, subject, message);
       event.currentTarget.reset();
       return;
     }
@@ -104,12 +112,14 @@ function Contact() {
       });
       if (!response.ok) {
         if (response.status >= 500) {
+          const draftUrl = createGmailDraftUrl(name, email, subject, message);
+          openGmailDraft(draftUrl);
           setSubmission({
             status: "error",
-            message: "The online service is unavailable. Your email app will open instead.",
+            message: "The online service is unavailable. Continue with the Gmail draft instead.",
+            draftUrl,
           });
           recordSubmission();
-          openEmailDraft(name, email, subject, message);
           event.currentTarget.reset();
           return;
         }
@@ -123,12 +133,14 @@ function Contact() {
       setSubmission({ status: "success", message: "Your message has been sent." });
       event.currentTarget.reset();
     } catch {
+      const draftUrl = createGmailDraftUrl(name, email, subject, message);
+      openGmailDraft(draftUrl);
       setSubmission({
         status: "error",
-        message: "The online service is unavailable. Your email app will open instead.",
+        message: "The online service is unavailable. Continue with the Gmail draft instead.",
+        draftUrl,
       });
       recordSubmission();
-      openEmailDraft(name, email, subject, message);
       event.currentTarget.reset();
     } finally {
       window.clearTimeout(timeoutId);
@@ -222,6 +234,15 @@ function Contact() {
               aria-live={submission.status === "error" ? "assertive" : "polite"}
             >
               {submission.message}
+              {submission.draftUrl && (
+                <>
+                  {" "}
+                  <a href={submission.draftUrl} target="_blank" rel="noreferrer">
+                    Open Gmail draft
+                  </a>
+                  .
+                </>
+              )}
             </p>
           )}
         </form>
